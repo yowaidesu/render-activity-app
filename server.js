@@ -1,19 +1,19 @@
 import express from "express";
 import bodyParser from "body-parser";
 import pkg from "pg";
-
 const { Pool } = pkg;
+
 const app = express();
 app.use(bodyParser.json());
 app.use(express.static("public"));
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+  ssl: { rejectUnauthorized: false },
 });
 
 // Create table if not exists
-pool.query(`
+await pool.query(`
   CREATE TABLE IF NOT EXISTS messages (
     id SERIAL PRIMARY KEY,
     content TEXT NOT NULL
