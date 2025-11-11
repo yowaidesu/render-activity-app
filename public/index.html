@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Render Cloud Storage Demo</h2>
+    <input id="msg" placeholder="Type message..." />
+    <button onclick="send()">Upload</button>
+    <button onclick="load()">Show All</button>
+    <ul id="list"></ul>
+    <script>
+      async function send() {
+        const content = document.getElementById("msg").value;
+        await fetch("/upload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content })
+        });
+        alert("Uploaded!");
+      }
+      async function load() {
+        const res = await fetch("/messages");
+        const data = await res.json();
+        const list = document.getElementById("list");
+        list.innerHTML = data.map(m => `<li>${m.content}</li>`).join("");
+      }
+    </script>
+  </body>
+</html>
